@@ -25,12 +25,39 @@ public class ForwardKinematics {
 	 *         coordinates.
 	 */
 	// Public method: returns the root of the position tree
-	public static Node computePositions(Segment root, double originX, double originY) {
-		// TODO: Implemente este método
+	public static Node computePositions(Segment root, double originX, double originY) { //Fachada	
+		return computePositions(root,originX,originY,0); //Pues al principio no hay ángulo acumulado
 	}
 
+	
 	// Private helper method that implements the recursive algorithm
 	private static Node computePositions(Segment link, double baseX, double baseY, double accumulatedAngle) {
-		// TODO: Implemente este método
+		accumulatedAngle += link.getAngle();
+		
+		long startTime= System.nanoTime();//Para medir los tiempos
+		
+		//Ahora aplico las formulas del guion
+		double xi= baseX+link.getLength()*Math.cos(accumulatedAngle);
+		double yi= baseY+link.getLength()*Math.sin(accumulatedAngle);
+		
+		//Ahora creo el nodo con las nuevas coordenadas proporcionadas
+		Node node= new Node (xi,yi);
+		
+		if(link.getChildren().size()==0){//Caso base
+			long runningTime = System.nanoTime() - startTime;
+			System.out.println("Tiempo de computePositions para un segmento con "
+			+ link.getChildren().size() + " hijos: "
+			+ runningTime + " nanosegundos");
+			return node;
+		}
+		for(Segment hijo : link.getChildren()) 
+			node.addChild(computePositions(hijo,xi,yi,accumulatedAngle));
+		
+		long runningTime = System.nanoTime() - startTime;
+		System.out.println("Tiempo de computePositions para un segmento con "
+		+ link.getChildren().size() + " hijos: "
+		+ runningTime + " nanosegundos");
+		return node;	
+				
 	}
 }

@@ -56,14 +56,15 @@ public class SkeletonPanel extends JPanel {
 	}
 
 	private void drawSkeleton(Graphics g, double parentX, double parentY, Node node) {
-		// TODO: Ponga comentarios en este método
-		g.fillOval((int) node.getX() - 4, (int) node.getY() - 4, 8, 8);
-		g.drawLine((int) parentX, (int) parentY, (int) node.getX(), (int) node.getY());
-		if (node.getChildren().size() == 0) {
+		
+		g.fillOval((int) node.getX() - 4, (int) node.getY() - 4, 8, 8); // Forma parte del código común, este método pinta un círculo en la posición del nodo     
+		g.drawLine((int) parentX, (int) parentY, (int) node.getX(), (int) node.getY());// También del código común, lo que hace es pintar una raya que une el nodo con su padre
+		
+		if (node.getChildren().size() == 0) { // Busca el caso final cuando el nodo ya tinene hijos, por tanto termina la recursividad 
 			return;
 		}
-		for (Node child : node.getChildren()) {
-			drawSkeleton(g, node.getX(), node.getY(), child);
+		for (Node child : node.getChildren()) { // For que recorre los nodos hijos del padre 
+			drawSkeleton(g, node.getX(), node.getY(), child);// Invocas otra vez al metodo por cada nodo hijo para que se haga la representación
 		}
 	}
 }
